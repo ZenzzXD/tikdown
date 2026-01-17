@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import axios from "axios";
 import * as cheerio from "cheerio";
 import FormData from "form-data";
+import { verifyToken, createToken } from "@/lib/csrf";
 
 async function tiktokV1(query) {
   const encodedParams = new URLSearchParams();
@@ -94,12 +95,10 @@ export async function POST(request) {
   const deviceId = request.headers.get("x-device-id");
   const csrfToken = request.headers.get("x-csrf-token");
 
-  const VALID_TOKEN = "tikdown-secure-v1-token"; 
-
-  if (!deviceId || deviceId.length < 5 || csrfToken !== VALID_TOKEN) {
+  if (!deviceId || deviceId.length < 5 || !verifyToken(csrfToken)) {
     return NextResponse.json({
       success: false,
-      error: "403 Forbidden: Invalid Device ID or CSRF Token",
+      error: "403 Forbidden: Session Expired. Please refresh the page.",
     }, { status: 403 });
   }
 
@@ -122,6 +121,8 @@ export async function POST(request) {
       error: "Parameter 'url' is required.",
     }, { status: 400 });
   }
+
+  const nextToken = createToken();
 
   try {
     let result;
@@ -173,6 +174,7 @@ export async function POST(request) {
       success: true,
       creator: "ZenzzXD",
       source,
+      new_token: nextToken,
       data: result,
     }, { status: 200 });
 
@@ -183,4 +185,4 @@ export async function POST(request) {
       error: "Failed to fetch data. Make sure the link is valid and public.",
     }, { status: 500 });
   }
-}
+      }
