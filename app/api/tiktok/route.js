@@ -185,4 +185,4 @@ export async function POST(request) {
       error: "Failed to fetch data. Make sure the link is valid and public.",
     }, { status: 500 });
   }
-      }
+}
