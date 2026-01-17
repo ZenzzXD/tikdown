@@ -5,9 +5,9 @@
 body {
   background-color: #191919;
   color: #ffffff;
+  overflow-x: hidden;
 }
 
-/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
