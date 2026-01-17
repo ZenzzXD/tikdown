@@ -15,6 +15,7 @@ export default function Home() {
   useEffect(() => {
     AOS.init({ duration: 800, once: true });
     
+    // Generate simple ID for session
     let storedId = localStorage.getItem("device_id");
     if (!storedId) {
       storedId = "device-" + Math.random().toString(36).substr(2, 9) + Date.now();
@@ -58,14 +59,17 @@ export default function Home() {
     }
   };
 
+  // Fungsi download menggunakan window.open agar bisa multi-download (Video & MP3 sekaligus)
   const startAutoDownload = (fileUrl, fileName) => {
     if (!fileUrl) return;
     const downloadUrl = `/api/download?url=${encodeURIComponent(fileUrl)}&filename=${encodeURIComponent(fileName)}`;
+    // Buka di tab baru, backend akan memaksa 'attachment' sehingga tab langsung tertutup dan file terdownload
     window.open(downloadUrl, '_blank');
   };
 
   return (
     <div className="min-h-screen flex flex-col font-sans bg-[#191919] text-white">
+      {/* Navbar */}
       <nav className="w-full p-4 md:p-6 border-b border-gray-800 bg-[#191919] sticky top-0 z-50">
         <div className="max-w-4xl mx-auto flex justify-between items-center">
           <div className="text-xl md:text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
@@ -76,6 +80,7 @@ export default function Home() {
       </nav>
 
       <main className="flex-grow w-full overflow-hidden">
+        {/* Hero Section */}
         <section className="py-12 md:py-20 px-4 text-center">
           <div data-aos="fade-down" className="max-w-3xl mx-auto">
             <h1 className="text-3xl md:text-6xl font-bold mb-4 md:mb-6 leading-tight">
@@ -117,18 +122,22 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Result Section */}
         {data && (
           <section id="result" className="py-10 px-4 bg-[#1e1e1e] w-full">
             <div data-aos="zoom-in" className="max-w-4xl mx-auto">
               <div className="bg-[#252525] rounded-2xl p-4 md:p-8 shadow-2xl border border-gray-800">
                 
                 <div className="flex flex-col md:flex-row gap-6 md:gap-8">
+                  {/* Thumbnail Preview */}
                   <div className="w-full md:w-1/3 flex justify-center">
                     <div className="w-full max-w-[250px] aspect-[3/4] rounded-xl overflow-hidden relative shadow-lg bg-black">
+                      {/* PERBAIKAN: Menambahkan referrerPolicy="no-referrer" agar TikTok tidak memblokir gambar */}
                       <img 
                         src={data.thumbnail} 
                         alt={data.title} 
                         className="w-full h-full object-cover"
+                        referrerPolicy="no-referrer"
                       />
                       <div className="absolute top-2 right-2 bg-black/60 px-2 py-1 rounded text-xs font-bold text-white backdrop-blur-sm uppercase">
                         {data.type}
@@ -136,6 +145,7 @@ export default function Home() {
                     </div>
                   </div>
 
+                  {/* Info & Buttons */}
                   <div className="w-full md:w-2/3 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center gap-3 mb-3">
@@ -177,11 +187,13 @@ export default function Home() {
                           <div className="grid grid-cols-2 gap-3 max-h-[400px] overflow-y-auto p-2 bg-black/20 rounded-lg">
                             {data.images.map((img, idx) => (
                               <div key={idx} className="relative group w-full aspect-square rounded-lg overflow-hidden border border-gray-800 bg-black">
+                                {/* PERBAIKAN: Menambahkan referrerPolicy="no-referrer" di sini juga */}
                                 <img 
                                   src={img.image} 
                                   alt={`Slide ${idx + 1}`} 
                                   className="w-full h-full object-cover" 
                                   loading="lazy"
+                                  referrerPolicy="no-referrer"
                                 />
                                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-100 transition-opacity">
                                   <button 
@@ -214,6 +226,7 @@ export default function Home() {
           </section>
         )}
 
+        {/* FAQ Section */}
         <section className="py-16 md:py-20 px-4 max-w-4xl mx-auto">
           <div className="text-center mb-10 md:mb-16">
             <h2 className="text-2xl md:text-3xl font-bold mb-4">Frequently Asked Questions</h2>
