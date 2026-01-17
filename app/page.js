@@ -58,6 +58,17 @@ export default function Home() {
     }
   };
 
+  const forceDownload = (url, filename) => {
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', filename || 'download');
+    link.setAttribute('target', '_blank'); 
+    link.setAttribute('rel', 'noopener noreferrer');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <div className="min-h-screen flex flex-col font-sans bg-[#191919] text-white">
       <nav className="w-full p-4 md:p-6 border-b border-gray-800 bg-[#191919] sticky top-0 z-50">
@@ -146,12 +157,12 @@ export default function Home() {
                     <div className="space-y-3 mt-4">
                       {data.type === "video" && (
                         <>
-                          <a href={data.downloads.video_hd || data.downloads.video_sd} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-3 w-full bg-white text-black py-3 rounded-lg font-bold hover:bg-gray-200 transition text-sm md:text-base">
+                          <button onClick={() => forceDownload(data.downloads.video_hd || data.downloads.video_sd, `tiktok_video_${Date.now()}.mp4`)} className="flex items-center justify-center gap-3 w-full bg-white text-black py-3 rounded-lg font-bold hover:bg-gray-200 transition text-sm md:text-base">
                             <Download className="h-5 w-5" /> Download Video (No WM)
-                          </a>
-                          <a href={data.downloads.audio} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-3 w-full bg-[#333] text-white py-3 rounded-lg font-semibold hover:bg-[#444] transition border border-gray-600 text-sm md:text-base">
+                          </button>
+                          <button onClick={() => forceDownload(data.downloads.audio, `tiktok_audio_${Date.now()}.mp3`)} className="flex items-center justify-center gap-3 w-full bg-[#333] text-white py-3 rounded-lg font-semibold hover:bg-[#444] transition border border-gray-600 text-sm md:text-base">
                             <Music className="h-5 w-5" /> Download MP3 Audio
-                          </a>
+                          </button>
                         </>
                       )}
 
@@ -161,26 +172,26 @@ export default function Home() {
                             <ImageIcon className="inline mr-2 h-4 w-4"/> 
                             Detected {data.images.length} images in this slide.
                           </div>
-                          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-60 overflow-y-auto p-2 bg-black/20 rounded-lg">
+                          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[400px] overflow-y-auto p-2 bg-black/20 rounded-lg">
                             {data.images.map((img, idx) => (
-                              <a 
-                                key={idx} 
-                                href={img.download || img.image} 
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="relative group block aspect-square rounded overflow-hidden"
-                              >
-                                <img src={img.image} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition" />
+                              <div key={idx} className="relative group block aspect-square rounded-lg overflow-hidden border border-gray-800 bg-black">
+                                <img src={img.image} alt={`Slide ${idx + 1}`} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition" />
                                 <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition">
-                                  <Download className="h-6 w-6 text-white" />
+                                  <button 
+                                    onClick={() => forceDownload(img.download, `tiktok_slide_${idx + 1}_${Date.now()}.jpg`)}
+                                    className="bg-accent hover:bg-accentHover text-white p-3 rounded-full shadow-lg"
+                                    title="Download Image"
+                                  >
+                                    <Download className="h-6 w-6" />
+                                  </button>
                                 </div>
-                              </a>
+                              </div>
                             ))}
                           </div>
                           {data.downloads.audio && (
-                             <a href={data.downloads.audio} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-3 w-full bg-[#333] text-white py-3 rounded-lg font-semibold hover:bg-[#444] transition border border-gray-600 text-sm md:text-base">
+                             <button onClick={() => forceDownload(data.downloads.audio, `tiktok_slide_audio_${Date.now()}.mp3`)} className="flex items-center justify-center gap-3 w-full bg-[#333] text-white py-3 rounded-lg font-semibold hover:bg-[#444] transition border border-gray-600 text-sm md:text-base">
                              <Music className="h-5 w-5" /> Download Slide Music
-                           </a>
+                           </button>
                           )}
                         </div>
                       )}
@@ -244,4 +255,4 @@ function FaqItem({ question, answer }) {
       </div>
     </div>
   );
-    }
+              }
