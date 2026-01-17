@@ -59,29 +59,29 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col font-sans">
-      <nav className="w-full p-6 border-b border-gray-800 bg-[#191919] sticky top-0 z-50">
+    <div className="min-h-screen flex flex-col font-sans bg-[#191919] text-white">
+      <nav className="w-full p-4 md:p-6 border-b border-gray-800 bg-[#191919] sticky top-0 z-50">
         <div className="max-w-4xl mx-auto flex justify-between items-center">
-          <div className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
+          <div className="text-xl md:text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
             Tik<span className="text-accent">down</span>
           </div>
           <a href="#" className="text-sm text-gray-400 hover:text-white transition">Home</a>
         </div>
       </nav>
 
-      <main className="flex-grow">
-        <section className="py-20 px-4 text-center">
+      <main className="flex-grow w-full overflow-hidden">
+        <section className="py-12 md:py-20 px-4 text-center">
           <div data-aos="fade-down" className="max-w-3xl mx-auto">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
+            <h1 className="text-3xl md:text-6xl font-bold mb-4 md:mb-6 leading-tight">
               Download TikTok <br />
               <span className="text-accent">Without Watermark</span>
             </h1>
-            <p className="text-gray-400 text-lg mb-8">
+            <p className="text-gray-400 text-base md:text-lg mb-8 px-2">
               Fastest way to save TikTok videos, MP3 audio, and image slides in HD quality.
             </p>
 
-            <form onSubmit={handleDownload} className="relative max-w-xl mx-auto mb-12">
-              <div className="relative">
+            <form onSubmit={handleDownload} className="relative max-w-xl mx-auto mb-12 w-full">
+              <div className="relative flex items-center">
                 <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                   <Link2 className="h-5 w-5 text-gray-500" />
                 </div>
@@ -90,21 +90,21 @@ export default function Home() {
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
                   placeholder="Paste TikTok link here..."
-                  className="w-full pl-12 pr-32 py-4 bg-[#252525] border border-gray-700 rounded-full focus:outline-none focus:border-accent text-white placeholder-gray-500 transition-colors shadow-lg"
+                  className="w-full pl-12 pr-28 md:pr-32 py-3 md:py-4 bg-[#252525] border border-gray-700 rounded-full focus:outline-none focus:border-accent text-white placeholder-gray-500 transition-colors shadow-lg text-sm md:text-base"
                 />
                 <button
                   type="submit"
                   disabled={loading}
-                  className="absolute right-2 top-2 bottom-2 px-6 bg-accent hover:bg-accentHover text-white rounded-full font-medium transition-all disabled:opacity-70 disabled:cursor-not-allowed flex items-center gap-2"
+                  className="absolute right-1.5 top-1.5 bottom-1.5 px-4 md:px-6 bg-accent hover:bg-accentHover text-white rounded-full font-medium transition-all disabled:opacity-70 disabled:cursor-not-allowed flex items-center gap-2 text-sm md:text-base"
                 >
-                  {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : "Download"}
+                  {loading ? <Loader2 className="h-4 w-4 md:h-5 md:w-5 animate-spin" /> : "Download"}
                 </button>
               </div>
             </form>
 
             {error && (
-              <div data-aos="fade-up" className="bg-red-500/10 border border-red-500/50 text-red-200 p-4 rounded-lg max-w-xl mx-auto flex items-center gap-3">
-                <AlertCircle className="h-5 w-5" />
+              <div data-aos="fade-up" className="bg-red-500/10 border border-red-500/50 text-red-200 p-4 rounded-lg max-w-xl mx-auto flex items-center gap-3 text-sm md:text-base text-left">
+                <AlertCircle className="h-5 w-5 flex-shrink-0" />
                 {error}
               </div>
             )}
@@ -112,13 +112,13 @@ export default function Home() {
         </section>
 
         {data && (
-          <section id="result" className="py-10 px-4 bg-[#1e1e1e]">
+          <section id="result" className="py-10 px-4 bg-[#1e1e1e] w-full">
             <div data-aos="zoom-in" className="max-w-4xl mx-auto">
-              <div className="bg-[#252525] rounded-2xl p-6 md:p-8 shadow-2xl border border-gray-800">
+              <div className="bg-[#252525] rounded-2xl p-4 md:p-8 shadow-2xl border border-gray-800">
                 
-                <div className="flex flex-col md:flex-row gap-8">
-                  <div className="w-full md:w-1/3">
-                    <div className="aspect-[3/4] rounded-xl overflow-hidden relative shadow-lg bg-black">
+                <div className="flex flex-col md:flex-row gap-6 md:gap-8">
+                  <div className="w-full md:w-1/3 flex justify-center">
+                    <div className="w-full max-w-[250px] aspect-[3/4] rounded-xl overflow-hidden relative shadow-lg bg-black">
                       <img 
                         src={data.thumbnail} 
                         alt={data.title} 
@@ -132,32 +132,32 @@ export default function Home() {
 
                   <div className="w-full md:w-2/3 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center gap-3 mb-2">
-                        <div className="w-8 h-8 rounded-full bg-gray-700 overflow-hidden">
+                      <div className="flex items-center gap-3 mb-3">
+                        <div className="w-8 h-8 rounded-full bg-gray-700 overflow-hidden flex-shrink-0">
                            <div className="w-full h-full bg-gradient-to-tr from-purple-500 to-pink-500"></div>
                         </div>
-                        <span className="font-semibold text-gray-300">{data.author?.nickname || "Unknown Author"}</span>
+                        <span className="font-semibold text-gray-300 truncate">{data.author?.nickname || "Unknown Author"}</span>
                       </div>
-                      <h3 className="text-xl font-bold mb-4 line-clamp-3 leading-relaxed">
+                      <h3 className="text-lg md:text-xl font-bold mb-4 line-clamp-3 leading-relaxed">
                         {data.title || "No description available"}
                       </h3>
                     </div>
 
                     <div className="space-y-3 mt-4">
-                      {data.type === 'video' && (
+                      {data.type === "video" && (
                         <>
-                          <a href={data.downloads.video_hd || data.downloads.video_sd} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-3 w-full bg-white text-black py-3 rounded-lg font-bold hover:bg-gray-200 transition">
+                          <a href={data.downloads.video_hd || data.downloads.video_sd} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-3 w-full bg-white text-black py-3 rounded-lg font-bold hover:bg-gray-200 transition text-sm md:text-base">
                             <Download className="h-5 w-5" /> Download Video (No WM)
                           </a>
-                          <a href={data.downloads.audio} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-3 w-full bg-[#333] text-white py-3 rounded-lg font-semibold hover:bg-[#444] transition border border-gray-600">
+                          <a href={data.downloads.audio} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-3 w-full bg-[#333] text-white py-3 rounded-lg font-semibold hover:bg-[#444] transition border border-gray-600 text-sm md:text-base">
                             <Music className="h-5 w-5" /> Download MP3 Audio
                           </a>
                         </>
                       )}
 
-                      {data.type === 'image' && (
+                      {data.type === "image" && (
                         <div className="space-y-4">
-                          <div className="p-4 bg-gray-800 rounded-lg text-sm text-gray-300 border border-gray-700">
+                          <div className="p-3 bg-gray-800 rounded-lg text-xs md:text-sm text-gray-300 border border-gray-700">
                             <ImageIcon className="inline mr-2 h-4 w-4"/> 
                             Detected {data.images.length} images in this slide.
                           </div>
@@ -178,7 +178,7 @@ export default function Home() {
                             ))}
                           </div>
                           {data.downloads.audio && (
-                             <a href={data.downloads.audio} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-3 w-full bg-[#333] text-white py-3 rounded-lg font-semibold hover:bg-[#444] transition border border-gray-600">
+                             <a href={data.downloads.audio} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-3 w-full bg-[#333] text-white py-3 rounded-lg font-semibold hover:bg-[#444] transition border border-gray-600 text-sm md:text-base">
                              <Music className="h-5 w-5" /> Download Slide Music
                            </a>
                           )}
@@ -192,9 +192,9 @@ export default function Home() {
           </section>
         )}
 
-        <section className="py-20 px-4 max-w-4xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold mb-4">Frequently Asked Questions</h2>
+        <section className="py-16 md:py-20 px-4 max-w-4xl mx-auto">
+          <div className="text-center mb-10 md:mb-16">
+            <h2 className="text-2xl md:text-3xl font-bold mb-4">Frequently Asked Questions</h2>
             <p className="text-gray-400">Common questions about using Tikdown</p>
           </div>
 
@@ -234,14 +234,14 @@ function FaqItem({ question, answer }) {
     <div data-aos="fade-up" className="border border-gray-800 rounded-lg bg-[#252525] overflow-hidden">
       <button 
         onClick={() => setIsOpen(!isOpen)} 
-        className="w-full text-left px-6 py-4 font-semibold flex justify-between items-center hover:bg-[#2a2a2a] transition"
+        className="w-full text-left px-4 md:px-6 py-4 font-semibold flex justify-between items-center hover:bg-[#2a2a2a] transition text-sm md:text-base"
       >
         {question}
-        <span className={`transform transition-transform ${isOpen ? 'rotate-180' : ''}`}>▼</span>
+        <span className={`transform transition-transform flex-shrink-0 ml-2 ${isOpen ? "rotate-180" : ""}`}>▼</span>
       </button>
-      <div className={`px-6 text-gray-400 overflow-hidden transition-all duration-300 ${isOpen ? 'max-h-40 py-4 border-t border-gray-800' : 'max-h-0'}`}>
+      <div className={`px-4 md:px-6 text-gray-400 text-sm md:text-base overflow-hidden transition-all duration-300 ${isOpen ? "max-h-40 py-4 border-t border-gray-800" : "max-h-0"}`}>
         {answer}
       </div>
     </div>
   );
-                    }
+    }
