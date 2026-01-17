@@ -11,6 +11,7 @@ export default function Home() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
   const [deviceId, setDeviceId] = useState("");
+  const [downloading, setDownloading] = useState(false);
 
   useEffect(() => {
     AOS.init({ duration: 800, once: true });
@@ -58,15 +59,18 @@ export default function Home() {
     }
   };
 
-  const forceDownload = (url, filename) => {
+  const startAutoDownload = (fileUrl, fileName) => {
+    setDownloading(true);
+    const downloadUrl = `/api/download?url=${encodeURIComponent(fileUrl)}&filename=${encodeURIComponent(fileName)}`;
+    
     const link = document.createElement('a');
-    link.href = url;
-    link.setAttribute('download', filename || 'download');
-    link.setAttribute('target', '_blank'); 
-    link.setAttribute('rel', 'noopener noreferrer');
+    link.href = downloadUrl;
+    link.setAttribute('download', fileName);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    
+    setTimeout(() => setDownloading(false), 2000);
   };
 
   return (
@@ -155,12 +159,24 @@ export default function Home() {
                     </div>
 
                     <div className="space-y-3 mt-4">
+                      {downloading && (
+                        <div className="text-center text-accent text-sm animate-pulse mb-2">
+                          Downloading file... please wait
+                        </div>
+                      )}
+                      
                       {data.type === "video" && (
                         <>
-                          <button onClick={() => forceDownload(data.downloads.video_hd || data.downloads.video_sd, `tiktok_video_${Date.now()}.mp4`)} className="flex items-center justify-center gap-3 w-full bg-white text-black py-3 rounded-lg font-bold hover:bg-gray-200 transition text-sm md:text-base">
+                          <button 
+                            onClick={() => startAutoDownload(data.downloads.video_hd || data.downloads.video_sd, `tikdown_video_${Date.now()}.mp4`)} 
+                            className="flex items-center justify-center gap-3 w-full bg-white text-black py-3 rounded-lg font-bold hover:bg-gray-200 transition text-sm md:text-base active:scale-95 transform duration-100"
+                          >
                             <Download className="h-5 w-5" /> Download Video (No WM)
                           </button>
-                          <button onClick={() => forceDownload(data.downloads.audio, `tiktok_audio_${Date.now()}.mp3`)} className="flex items-center justify-center gap-3 w-full bg-[#333] text-white py-3 rounded-lg font-semibold hover:bg-[#444] transition border border-gray-600 text-sm md:text-base">
+                          <button 
+                            onClick={() => startAutoDownload(data.downloads.audio, `tikdown_audio_${Date.now()}.mp3`)} 
+                            className="flex items-center justify-center gap-3 w-full bg-[#333] text-white py-3 rounded-lg font-semibold hover:bg-[#444] transition border border-gray-600 text-sm md:text-base active:scale-95 transform duration-100"
+                          >
                             <Music className="h-5 w-5" /> Download MP3 Audio
                           </button>
                         </>
@@ -172,26 +188,36 @@ export default function Home() {
                             <ImageIcon className="inline mr-2 h-4 w-4"/> 
                             Detected {data.images.length} images in this slide.
                           </div>
-                          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[400px] overflow-y-auto p-2 bg-black/20 rounded-lg">
+                          
+                          <div className="grid grid-cols-2 gap-3 max-h-[400px] overflow-y-auto p-2 bg-black/20 rounded-lg">
                             {data.images.map((img, idx) => (
-                              <div key={idx} className="relative group block aspect-square rounded-lg overflow-hidden border border-gray-800 bg-black">
-                                <img src={img.image} alt={`Slide ${idx + 1}`} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition" />
-                                <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition">
+                              <div key={idx} className="relative group w-full aspect-square rounded-lg overflow-hidden border border-gray-800 bg-black">
+                                <img 
+                                  src={img.image} 
+                                  alt={`Slide ${idx + 1}`} 
+                                  className="w-full h-full object-cover" 
+                                  loading="lazy"
+                                />
+                                <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-100 transition-opacity">
                                   <button 
-                                    onClick={() => forceDownload(img.download, `tiktok_slide_${idx + 1}_${Date.now()}.jpg`)}
-                                    className="bg-accent hover:bg-accentHover text-white p-3 rounded-full shadow-lg"
+                                    onClick={() => startAutoDownload(img.download, `tikdown_slide_${idx + 1}.jpg`)}
+                                    className="bg-accent hover:bg-accentHover text-white p-2 rounded-full shadow-lg transform active:scale-90 transition"
                                     title="Download Image"
                                   >
-                                    <Download className="h-6 w-6" />
+                                    <Download className="h-5 w-5" />
                                   </button>
                                 </div>
                               </div>
                             ))}
                           </div>
+                          
                           {data.downloads.audio && (
-                             <button onClick={() => forceDownload(data.downloads.audio, `tiktok_slide_audio_${Date.now()}.mp3`)} className="flex items-center justify-center gap-3 w-full bg-[#333] text-white py-3 rounded-lg font-semibold hover:bg-[#444] transition border border-gray-600 text-sm md:text-base">
-                             <Music className="h-5 w-5" /> Download Slide Music
-                           </button>
+                             <button 
+                               onClick={() => startAutoDownload(data.downloads.audio, `tikdown_slide_audio_${Date.now()}.mp3`)} 
+                               className="flex items-center justify-center gap-3 w-full bg-[#333] text-white py-3 rounded-lg font-semibold hover:bg-[#444] transition border border-gray-600 text-sm md:text-base active:scale-95 transform duration-100"
+                              >
+                               <Music className="h-5 w-5" /> Download Slide Music
+                             </button>
                           )}
                         </div>
                       )}
@@ -255,4 +281,4 @@ function FaqItem({ question, answer }) {
       </div>
     </div>
   );
-              }
+    }
