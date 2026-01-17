@@ -11,7 +11,6 @@ export default function Home() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
   const [deviceId, setDeviceId] = useState("");
-  const [downloading, setDownloading] = useState(false);
 
   useEffect(() => {
     AOS.init({ duration: 800, once: true });
@@ -60,17 +59,9 @@ export default function Home() {
   };
 
   const startAutoDownload = (fileUrl, fileName) => {
-    setDownloading(true);
+    if (!fileUrl) return;
     const downloadUrl = `/api/download?url=${encodeURIComponent(fileUrl)}&filename=${encodeURIComponent(fileName)}`;
-    
-    const link = document.createElement('a');
-    link.href = downloadUrl;
-    link.setAttribute('download', fileName);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    
-    setTimeout(() => setDownloading(false), 2000);
+    window.open(downloadUrl, '_blank');
   };
 
   return (
@@ -159,12 +150,6 @@ export default function Home() {
                     </div>
 
                     <div className="space-y-3 mt-4">
-                      {downloading && (
-                        <div className="text-center text-accent text-sm animate-pulse mb-2">
-                          Downloading file... please wait
-                        </div>
-                      )}
-                      
                       {data.type === "video" && (
                         <>
                           <button 
