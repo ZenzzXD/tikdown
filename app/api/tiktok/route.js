@@ -130,8 +130,17 @@ export async function POST(request) {
     try {
       const v1Data = await tiktokV1(url);
       const data = v1Data.data;
+      
+      let images = [];
+      if (data.images) {
+        images = data.images.map(imgUrl => ({
+          image: imgUrl,
+          download: imgUrl 
+        }));
+      }
+
       result = {
-        type: data.images ? "image" : "video",
+        type: images.length > 0 ? "image" : "video",
         title: data.title,
         thumbnail: data.cover,
         author: data.author,
@@ -140,7 +149,7 @@ export async function POST(request) {
           video_sd: data.wmplay, 
           audio: data.music
         },
-        images: data.images || []
+        images: images
       };
     } catch (err1) {
       const v2Data = await tiktokV2(url);
@@ -174,4 +183,4 @@ export async function POST(request) {
       error: "Failed to fetch data. Make sure the link is valid and public.",
     }, { status: 500 });
   }
-    }
+}
